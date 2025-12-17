@@ -1,0 +1,14 @@
+<video id="video" controls></video>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+  const video = document.getElementById('video');
+  if (Hls.isSupported()) {
+    const hls = new Hls();
+    hls.loadSource('https://vod.council.jeju.kr/vod/_definst_//2025/445/20251217_1_yesan/playlist.m3u8');
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, function () {
+      video.currentTime = 300;  // 60초부터 시작
+      video.play();
+    });
+  }
+</script>
